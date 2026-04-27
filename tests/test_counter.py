@@ -23,7 +23,7 @@ def aws_env():
 def _import_handler():
     """Import fresh to pick up mocked boto3."""
     import importlib
-    import infra.lambda_pkg.counter as mod
+    mod = importlib.import_module("infra.lambda.counter")
     importlib.reload(mod)
     return mod.handler
 

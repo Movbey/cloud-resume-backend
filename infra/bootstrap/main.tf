@@ -144,7 +144,10 @@ resource "aws_iam_role_policy" "github_frontend" {
       {
         Effect   = "Allow"
         Action   = ["s3:PutObject", "s3:DeleteObject", "s3:ListBucket", "s3:GetObject"]
-        Resource = ["arn:aws:s3:::cloud-resume-site-${var.github_username}*"]
+        Resource = [
+          "arn:aws:s3:::cloud-resume-site-*",
+          "arn:aws:s3:::cloud-resume-site-*/*"
+        ]
       },
       {
         Effect   = "Allow"
